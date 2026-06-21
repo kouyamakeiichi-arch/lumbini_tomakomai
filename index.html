@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ルンビニフードカフェ 苫小牧店</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --spice:#1a0a00;
+  --deep:#2a1200;
+  --curry:#5c2e00;
+  --terra:#8b3a0f;
+  --saffron:#d4821a;
+  --gold:#e8b84b;
+  --cream:#fdf6ec;
+  --ivory:#f5ead8;
+  --muted:#7a5a3a;
+  --card:#fff9f0;
+  --border:#e0c89a;
+  --green:#2d5016;
+  --mint:#4a7c2f;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans JP',sans-serif;background:var(--cream);color:var(--spice);overflow-x:hidden}
+
+/* NAV */
+nav{background:var(--deep);padding:0 2.5rem;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;border-bottom:2px solid rgba(232,184,75,.2)}
+.nav-logo{display:flex;align-items:center;gap:.9rem}
+.nav-brand{font-family:'Noto Serif JP',serif;font-size:1rem;font-weight:400;color:#fff;letter-spacing:.12em}
+.nav-sub{font-size:.6rem;letter-spacing:.25em;color:var(--gold);display:block;margin-top:1px}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{color:rgba(255,255,255,.55);text-decoration:none;font-size:.78rem;letter-spacing:.08em;transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+.nav-spice{font-size:1.3rem}
+
+/* HERO */
+.hero{position:relative;min-height:88vh;background:var(--spice);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.hero-mandala{position:absolute;inset:0;opacity:.05;display:flex;align-items:center;justify-content:center}
+.hero-mandala svg{width:min(900px,100%);height:auto}
+.hero-overlay{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(26,10,0,.2) 0%,rgba(26,10,0,.85) 80%)}
+.hero-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:500px;height:500px;background:radial-gradient(circle,rgba(212,130,26,.15),transparent 70%);border-radius:50%}
+.hero-center{position:relative;z-index:2;text-align:center;padding:2rem}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(232,184,75,.12);border:1px solid rgba(232,184,75,.35);padding:.45rem 1.2rem;margin-bottom:2rem;border-radius:2px}
+.hero-badge-star{color:var(--gold);font-size:.85rem;letter-spacing:.05em}
+.hero-badge-text{font-size:.65rem;letter-spacing:.2em;color:var(--gold)}
+.hero-circle{width:200px;height:200px;border-radius:50%;border:1px solid rgba(232,184,75,.3);display:flex;align-items:center;justify-content:center;margin:0 auto 2rem;position:relative}
+.hero-circle::before{content:'';position:absolute;inset:10px;border-radius:50%;border:1px solid rgba(232,184,75,.15)}
+.hero-circle::after{content:'';position:absolute;inset:-12px;border-radius:50%;border:1px dashed rgba(232,184,75,.1)}
+.hero-emoji{font-size:3.5rem;line-height:1}
+.hero-name{font-family:'Noto Serif JP',serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:300;color:#fff;letter-spacing:.2em;margin-bottom:.4rem}
+.hero-name-en{font-family:'Cinzel',serif;font-size:.75rem;letter-spacing:.4em;color:var(--gold);margin-bottom:.5rem;display:block}
+.hero-catch{font-size:.9rem;color:rgba(255,255,255,.55);letter-spacing:.15em;margin-bottom:.4rem}
+.hero-location{font-size:.72rem;color:rgba(255,255,255,.35);letter-spacing:.1em;margin-bottom:2rem}
+.hero-divider{width:60px;height:1px;background:linear-gradient(to right,transparent,var(--gold),transparent);margin:.8rem auto 2rem}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+.hero-btn{display:inline-block;padding:.75rem 2.2rem;font-size:.82rem;font-weight:500;letter-spacing:.1em;text-decoration:none;border:1px solid var(--gold);color:var(--gold);transition:all .25s}
+.hero-btn:hover{background:var(--gold);color:var(--deep)}
+.hero-btn-fill{background:var(--saffron);border-color:var(--saffron);color:#fff}
+.hero-btn-fill:hover{background:var(--gold);border-color:var(--gold);color:var(--deep)}
+.hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);text-align:center;z-index:2}
+.hero-scroll span{font-size:.6rem;letter-spacing:.2em;color:rgba(255,255,255,.3)}
+.hero-scroll-line{width:1px;height:36px;background:linear-gradient(to bottom,rgba(232,184,75,.5),transparent);margin:.4rem auto 0}
+
+/* INFO STRIP */
+.info-strip{background:var(--deep);border-top:1px solid rgba(232,184,75,.2);border-bottom:1px solid rgba(232,184,75,.2)}
+.info-strip .inner{max-width:1000px;margin:0 auto;padding:1.1rem 2rem;display:flex;gap:3rem;flex-wrap:wrap;justify-content:center}
+.info-item .ilbl{font-size:.6rem;letter-spacing:.15em;color:var(--gold);margin-bottom:.25rem}
+.info-item .ival{font-size:.84rem;color:rgba(255,255,255,.75)}
+
+/* LAYOUT */
+.container{max-width:960px;margin:0 auto;padding:0 2rem}
+section{padding:6rem 2rem}
+.sec-head{text-align:center;margin-bottom:4rem}
+.sec-eye{display:block;font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.4em;color:var(--saffron);margin-bottom:.6rem}
+.sec-title{font-family:'Noto Serif JP',serif;font-size:1.7rem;font-weight:300;color:var(--curry);letter-spacing:.2em;display:block;margin-bottom:.3rem}
+.sec-div{width:40px;height:1px;background:linear-gradient(to right,transparent,var(--gold),transparent);margin:1rem auto}
+.bg-ivory{background:var(--ivory)}
+.bg-spice{background:var(--deep)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start}
+
+/* ABOUT */
+.about-lead{font-family:'Noto Serif JP',serif;font-size:1.05rem;font-weight:300;color:var(--curry);line-height:2.3;letter-spacing:.06em;border-left:3px solid var(--saffron);padding-left:1.4rem;margin-bottom:1.8rem}
+.about-body{font-size:.88rem;line-height:2.3;color:var(--muted);margin-bottom:1.8rem}
+.feat-row{display:flex;flex-direction:column;gap:.6rem}
+.feat-item{display:flex;gap:1rem;align-items:flex-start;padding:.95rem;border-bottom:1px solid var(--border);transition:background .15s}
+.feat-item:hover{background:rgba(212,130,26,.05)}
+.feat-icon{font-size:1.4rem;min-width:28px;text-align:center;margin-top:.1rem}
+.feat-item h3{font-size:.88rem;font-weight:700;color:var(--curry);margin-bottom:.2rem}
+.feat-item p{font-size:.8rem;color:var(--muted);line-height:1.95}
+.info-tbl{width:100%;border-collapse:collapse;font-size:.85rem}
+.info-tbl td{padding:.8rem .9rem;border-bottom:1px solid var(--border);vertical-align:top}
+.info-tbl td:first-child{width:72px;font-size:.75rem;letter-spacing:.04em;color:var(--muted)}
+.hours-wrap{margin-top:1.5rem;padding:1.3rem;border:1px solid var(--border);background:#fff}
+.hours-title{font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:.2em;color:var(--saffron);margin-bottom:.9rem}
+.hours-row{display:flex;justify-content:space-between;padding:.42rem 0;border-bottom:1px solid #f0e6d8;font-size:.84rem}
+.hours-row:last-child{border-bottom:none}
+.hours-day{color:var(--muted)}
+.hours-note{font-size:.75rem;color:var(--saffron);margin-top:.6rem}
+
+/* MENU / COURSE */
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.8rem}
+.menu-card{background:var(--card);border:1px solid var(--border);position:relative;overflow:hidden;transition:box-shadow .2s,transform .2s}
+.menu-card:hover{box-shadow:0 8px 40px rgba(90,30,0,.12);transform:translateY(-3px)}
+.menu-card-top{padding:1.8rem 1.8rem 1rem;border-bottom:1px solid var(--border)}
+.menu-rank{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.2em;color:var(--saffron);display:block;margin-bottom:.5rem}
+.menu-name-ja{font-family:'Noto Serif JP',serif;font-size:1.2rem;font-weight:400;color:var(--curry);letter-spacing:.08em}
+.menu-price{font-size:.78rem;color:var(--muted);margin-top:.3rem}
+.menu-card-body{padding:1.2rem 1.8rem 1.8rem}
+.menu-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.9rem}
+.menu-tag{font-size:.7rem;color:var(--saffron);background:rgba(212,130,26,.1);padding:3px 10px;border-radius:20px;border:1px solid rgba(212,130,26,.2)}
+.menu-card-body p{font-size:.82rem;color:var(--muted);line-height:1.95}
+.badge-popular{position:absolute;top:1rem;right:1rem;background:var(--terra);color:#fff;font-size:.62rem;font-weight:700;padding:3px 11px;letter-spacing:.06em}
+.heat-row{display:flex;align-items:center;gap:.4rem;margin-top:.7rem}
+.heat-label{font-size:.7rem;color:var(--muted)}
+.heat-pip{font-size:.7rem}
+
+/* SPICE MENU (ネタ相当) */
+.spice-section{background:var(--deep)}
+.spice-section .sec-title{color:#fff}
+.spice-section .sec-eye{color:var(--gold)}
+.spice-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1px;background:rgba(255,255,255,.06)}
+.spice-card{background:var(--deep);padding:1.3rem;text-align:center;transition:background .15s}
+.spice-card:hover{background:#3a1800}
+.spice-emoji{font-size:1.8rem;margin-bottom:.4rem}
+.spice-name{font-family:'Noto Serif JP',serif;font-size:.9rem;color:#fff;font-weight:300;letter-spacing:.06em;margin-bottom:.2rem}
+.spice-en{font-size:.62rem;color:rgba(255,255,255,.3);letter-spacing:.06em}
+.spice-note{font-size:.62rem;color:var(--gold);margin-top:.3rem}
+
+/* CHEF */
+.chef-feature{display:grid;grid-template-columns:180px 1fr;gap:3rem;align-items:start;padding:3rem;border:1px solid var(--border);background:var(--card);max-width:780px;margin:0 auto}
+.chef-avatar{aspect-ratio:3/4;background:linear-gradient(160deg,var(--curry),var(--terra));display:flex;align-items:center;justify-content:center;font-size:4rem;color:rgba(255,255,255,.2)}
+.chef-role{font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.2em;color:var(--saffron);margin-bottom:.5rem}
+.chef-name{font-family:'Noto Serif JP',serif;font-size:1.4rem;font-weight:300;color:var(--curry);letter-spacing:.15em;margin-bottom:.8rem}
+.chef-origin{font-size:.72rem;color:var(--muted);margin-bottom:.8rem;padding:.3rem .8rem;border-left:2px solid var(--saffron);display:inline-block}
+.chef-divider{width:24px;height:1px;background:var(--gold);margin-bottom:1.2rem}
+.chef-bio{font-size:.86rem;color:var(--muted);line-height:2.2}
+
+/* REVIEW */
+.review-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.review-card{background:var(--card);border:1px solid var(--border);padding:1.8rem;position:relative}
+.review-card::before{content:'"';font-family:'Cinzel',serif;font-size:4rem;color:rgba(212,130,26,.12);position:absolute;top:.5rem;left:1rem;line-height:1}
+.review-stars{color:var(--gold);font-size:.9rem;margin-bottom:.9rem}
+.review-text{font-size:.84rem;color:var(--muted);line-height:2.1;margin-bottom:1rem;position:relative}
+.review-author{font-size:.72rem;color:rgba(90,60,30,.5);text-align:right;font-style:italic}
+
+/* NEWS */
+.bl-list{max-width:700px;margin:0 auto}
+.bl-item{display:grid;grid-template-columns:88px 1fr;gap:1.5rem;padding:1.8rem 0;border-bottom:1px solid var(--border);align-items:start}
+.bl-date-wrap{text-align:center}
+.bl-year{font-size:.62rem;color:var(--muted);letter-spacing:.04em}
+.bl-md{font-family:'Noto Serif JP',serif;font-size:1.1rem;color:var(--curry);font-weight:300}
+.bl-tag{display:inline-block;font-size:.62rem;border:1px solid var(--saffron);color:var(--saffron);padding:1px 8px;letter-spacing:.06em;margin-top:.4rem}
+.bl-title{font-family:'Noto Serif JP',serif;font-size:.98rem;font-weight:400;color:var(--curry);margin-bottom:.4rem;letter-spacing:.04em}
+.bl-body{font-size:.82rem;color:var(--muted);line-height:1.95}
+
+/* CONTACT */
+.cmt-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-bottom:2.5rem}
+.cmt{background:var(--card);padding:1.6rem;text-align:center;border-bottom:2px solid var(--saffron)}
+.cmt-icon{font-size:1.8rem;margin-bottom:.5rem}
+.cmt-lbl{font-size:.7rem;letter-spacing:.1em;color:var(--muted);margin-bottom:.3rem}
+.cmt-val{font-size:.95rem;font-weight:700;color:var(--curry)}
+form{display:flex;flex-direction:column;gap:.9rem;max-width:600px;margin:0 auto}
+form input,form textarea,form select{padding:.9rem 1.1rem;border:1px solid var(--border);font-size:.88rem;font-family:inherit;background:#fff;color:var(--spice);transition:border .15s}
+form input:focus,form textarea:focus,form select:focus{outline:none;border-color:var(--saffron)}
+form textarea{min-height:110px;resize:vertical}
+.form-btn{background:var(--terra);color:#fff;border:none;padding:1.1rem;font-size:.88rem;font-weight:700;cursor:pointer;letter-spacing:.12em;transition:background .15s}
+.form-btn:hover{background:var(--saffron)}
+
+/* FOOTER */
+footer{background:var(--spice);color:rgba(255,255,255,.4);padding:4.5rem 2rem;text-align:center}
+.ft-logo{font-family:'Noto Serif JP',serif;font-size:1.2rem;font-weight:300;color:rgba(255,255,255,.85);letter-spacing:.2em;margin-bottom:.4rem}
+.ft-en{font-family:'Cinzel',serif;color:var(--gold);font-size:.62rem;letter-spacing:.3em;margin-bottom:1.8rem;display:block}
+footer p{font-size:.78rem;margin:.3rem 0}
+.ft-copy{margin-top:2rem;font-size:.65rem;opacity:.25}
+.ft-rating{display:inline-flex;align-items:center;gap:.4rem;margin:1rem 0;font-size:.75rem;color:rgba(255,255,255,.5)}
+.ft-stars{color:var(--gold)}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s}
+.reveal.visible{opacity:1;transform:none}
+
+/* PATTERN */
+.hero-dots{position:absolute;inset:0;opacity:.04;background-image:radial-gradient(circle,var(--gold) 1px,transparent 1px);background-size:28px 28px}
+
+/* SPICE BAR */
+.spice-bar{height:4px;background:linear-gradient(to right,var(--mint),var(--green),var(--saffron),var(--terra),#8b0000)}
+
+/* HAMBURGER */
+.nav-hamburger{display:none;flex-direction:column;justify-content:center;gap:5px;width:36px;height:36px;cursor:pointer;background:none;border:none;padding:4px}
+.nav-hamburger span{display:block;height:2px;background:rgba(255,255,255,.7);border-radius:2px;transition:all .3s}
+.nav-hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.nav-hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* MOBILE DRAWER */
+.mobile-nav{display:none;position:fixed;inset:0;z-index:99;pointer-events:none}
+.mobile-nav.open{pointer-events:all}
+.mobile-nav-overlay{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;transition:opacity .3s}
+.mobile-nav.open .mobile-nav-overlay{opacity:1}
+.mobile-nav-drawer{position:absolute;top:0;right:0;bottom:0;width:72vw;max-width:280px;background:var(--deep);padding:80px 2rem 2rem;transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;gap:.2rem;border-left:1px solid rgba(232,184,75,.15)}
+.mobile-nav.open .mobile-nav-drawer{transform:translateX(0)}
+.mobile-nav-drawer a{color:rgba(255,255,255,.7);text-decoration:none;font-size:1rem;letter-spacing:.1em;padding:.9rem 0;border-bottom:1px solid rgba(255,255,255,.07);display:block;transition:color .2s}
+.mobile-nav-drawer a:hover{color:var(--gold)}
+.mobile-nav-tel{margin-top:1.5rem;padding:1rem;background:var(--terra);text-align:center;color:#fff;text-decoration:none;font-size:.88rem;font-weight:700;letter-spacing:.1em;display:block}
+
+/* FLOATING CALL BUTTON */
+.fab-call{display:none;position:fixed;bottom:1.5rem;right:1.5rem;z-index:90;background:var(--terra);color:#fff;width:58px;height:58px;border-radius:50%;text-align:center;line-height:58px;font-size:1.5rem;text-decoration:none;box-shadow:0 4px 20px rgba(139,58,15,.5);transition:background .2s,transform .2s}
+.fab-call:hover{background:var(--saffron);transform:scale(1.08)}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  /* NAV */
+  nav{padding:0 1.2rem;height:58px}
+  .nav-links{display:none}
+  .nav-hamburger{display:flex}
+  .mobile-nav{display:block}
+  .nav-brand{font-size:.88rem}
+  .nav-spice{font-size:1.1rem}
+  .fab-call{display:block}
+
+  /* HERO */
+  .hero{min-height:100svh;padding-bottom:3rem}
+  .hero-circle{width:140px;height:140px}
+  .hero-emoji{font-size:2.4rem}
+  .hero-name{font-size:1.6rem;letter-spacing:.12em}
+  .hero-catch{font-size:.8rem;letter-spacing:.08em}
+  .hero-location{font-size:.68rem}
+  .hero-badge{padding:.35rem .9rem}
+  .hero-badge-text{font-size:.6rem;letter-spacing:.1em}
+  .hero-btn{padding:.7rem 1.4rem;font-size:.78rem}
+  .hero-btns{gap:.7rem}
+
+  /* INFO STRIP */
+  .info-strip .inner{gap:1.2rem;padding:.9rem 1.2rem;justify-content:flex-start}
+  .info-item .ival{font-size:.78rem}
+
+  /* LAYOUT */
+  .container{padding:0 1.2rem}
+  section{padding:3.5rem 1.2rem}
+  .sec-title{font-size:1.35rem;letter-spacing:.12em}
+  .sec-head{margin-bottom:2.5rem}
+
+  /* GRIDS → 1 column */
+  .grid2,.chef-feature{grid-template-columns:1fr;gap:1.5rem}
+  .cmt-grid{grid-template-columns:1fr 1fr;gap:.8rem}
+  .menu-grid{grid-template-columns:1fr}
+  .spice-grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+  .review-grid{grid-template-columns:1fr}
+
+  /* ABOUT */
+  .about-lead{font-size:.95rem;line-height:2.1}
+  .feat-item{padding:.8rem .6rem}
+
+  /* INFO TABLE */
+  .info-tbl td{padding:.65rem .6rem;font-size:.82rem}
+  .info-tbl td:first-child{width:60px;font-size:.72rem}
+
+  /* CHEF */
+  .chef-feature{padding:1.5rem}
+  .chef-avatar{max-width:120px;margin:0 auto}
+
+  /* NEWS */
+  .bl-item{grid-template-columns:1fr;gap:.6rem;padding:1.4rem 0}
+  .bl-date-wrap{display:flex;align-items:center;gap:.6rem;text-align:left}
+  .bl-md{font-size:.95rem}
+
+  /* CONTACT */
+  .cmt{padding:1.1rem .8rem}
+  .cmt-val{font-size:.85rem}
+  .cmt-icon{font-size:1.4rem}
+  form input,form textarea,form select{font-size:16px}/* prevent zoom on iOS */
+
+  /* FOOTER */
+  footer{padding:3rem 1.2rem}
+  footer p{font-size:.74rem}
+}
+
+@media(max-width:400px){
+  .hero-name{font-size:1.3rem}
+  .cmt-grid{grid-template-columns:1fr}
+  .spice-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+/* ===== スマホ対応 by YUSHIRO STUDIO ===== */
+.nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;background:none;border:none;}
+.nav-toggle span{display:block;width:22px;height:2px;background:currentColor;border-radius:2px;transition:all .25s;}
+.nav-toggle.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+.nav-toggle.open span:nth-child(2){opacity:0;}
+.nav-toggle.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
+.nav-mobile{display:none;position:fixed;top:60px;left:0;right:0;z-index:998;flex-direction:column;padding:1rem 1.5rem 1.5rem;}
+.nav-mobile.open{display:flex;}
+.nav-mobile a{padding:.7rem 0;border-bottom:1px solid rgba(255,255,255,.15);font-size:.95rem;font-weight:600;}
+@media(max-width:768px){
+nav{padding:0 1rem!important;}
+.nav-links{display:none!important;}
+.nav-toggle{display:flex!important;}
+.hero,.about-grid,.template-intro,.contact-inner,[style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr!important;}
+.grid3,.grid4,.reasons-grid,.plans-grid,.works-grid,.templates-grid,.str-grid,.menu-grid,.case-grid{grid-template-columns:1fr!important;}
+.flow-steps{grid-template-columns:1fr 1fr!important;}
+.flow-steps::before{display:none!important;}
+.step-card{flex-direction:column!important;gap:1rem!important;}
+h1,.hero-title,.hero-catch,.sec-ja{font-size:clamp(1.4rem,5vw,2.2rem)!important;}
+h2,.plan-name{font-size:clamp(1rem,4vw,1.4rem)!important;}
+section{padding:3rem 1.2rem!important;}
+.hero-wood-panel,.hero-left{padding:3rem 1.2rem!important;}
+.hero-right{padding:2.5rem 1.2rem!important;}
+.contact-form-wrap,[class*="form-wrap"]{padding:1.5rem!important;}
+table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+input,textarea,select{font-size:16px!important;}
+}
+@media(max-width:600px){
+.flow-steps{grid-template-columns:1fr!important;}
+}
+
+
+.ys-nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;
+padding:6px;background:none;border:none;z-index:1001;}
+.ys-nav-toggle span{display:block;width:22px;height:2px;
+background:currentColor;border-radius:2px;transition:all .25s;}
+.ys-nav-toggle.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+.ys-nav-toggle.open span:nth-child(2){opacity:0;}
+.ys-nav-toggle.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
+.ys-nav-mobile{display:none;position:fixed;top:60px;left:0;right:0;
+background:rgba(250,246,240,.98);z-index:999;flex-direction:column;
+padding:1rem 1.5rem 1.5rem;border-bottom:2px solid rgba(0,0,0,.1);}
+.ys-nav-mobile.open{display:flex;}
+.ys-nav-mobile a{padding:.75rem 0;border-bottom:1px solid rgba(0,0,0,.08);
+font-size:.95rem;font-weight:600;}
+@media(max-width:768px){
+  .ys-nav-toggle{display:flex!important;}
+}
+</style>
+</head>
+<body>
+
+<div class="spice-bar"></div>
+
+<nav>
+  <div class="nav-logo">
+    <div class="nav-spice">🍛</div>
+    <div>
+      <div class="nav-brand">ルンビニフードカフェ 苫小牧店</div>
+      <span class="nav-sub">LUMBINI FOOD CAFE</span>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#about">お店について</a>
+    <a href="#menu">メニュー</a>
+    <a href="#spices">スパイス</a>
+    <a href="#chef">シェフ紹介</a>
+    <a href="#news">お知らせ</a>
+    <a href="#contact">アクセス</a>
+  </div>
+  <button class="nav-hamburger" id="hamburger" aria-label="メニューを開く">
+    <span></span><span></span><span></span>
+  </button>
+
+  <button class="ys-nav-toggle" id="ysNavToggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+</nav>
+<div class="ys-nav-mobile" id="ysNavMobile">
+  <a href="#about" onclick="ysCloseMenu()">お店について</a>
+  <a href="#menu" onclick="ysCloseMenu()">メニュー</a>
+  <a href="#spices" onclick="ysCloseMenu()">スパイス</a>
+  <a href="#chef" onclick="ysCloseMenu()">シェフ紹介</a>
+  <a href="#news" onclick="ysCloseMenu()">お知らせ</a>
+  <a href="#contact" onclick="ysCloseMenu()">アクセス</a>
+</div>
+
+
+<!-- MOBILE DRAWER -->
+<div class="mobile-nav" id="mobileNav">
+  <div class="mobile-nav-overlay" id="navOverlay"></div>
+  <div class="mobile-nav-drawer">
+    <a href="#about" class="nav-close-link">🏠 お店について</a>
+    <a href="#menu" class="nav-close-link">🍛 メニュー</a>
+    <a href="#spices" class="nav-close-link">🌶 スパイス</a>
+    <a href="#chef" class="nav-close-link">👨‍🍳 シェフ紹介</a>
+    <a href="#news" class="nav-close-link">📰 お知らせ</a>
+    <a href="#contact" class="nav-close-link">📍 アクセス</a>
+    <a href="tel:0144387776" class="mobile-nav-tel">📞 0144-38-7776</a>
+  </div>
+</div>
+
+<!-- FLOATING CALL BUTTON -->
+<a href="tel:0144387776" class="fab-call" title="電話する">📞</a>
+
+<div class="hero">
+  <div class="hero-dots"></div>
+  <div class="hero-mandala">
+    <svg viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg">
+      <g fill="none" stroke="#e8b84b" stroke-width="0.6">
+        <circle cx="400" cy="400" r="380"/>
+        <circle cx="400" cy="400" r="320"/>
+        <circle cx="400" cy="400" r="260"/>
+        <circle cx="400" cy="400" r="200"/>
+        <circle cx="400" cy="400" r="140"/>
+        <circle cx="400" cy="400" r="80"/>
+        <!-- petals -->
+        <ellipse cx="400" cy="170" rx="30" ry="80"/>
+        <ellipse cx="400" cy="630" rx="30" ry="80"/>
+        <ellipse cx="170" cy="400" rx="80" ry="30"/>
+        <ellipse cx="630" cy="400" rx="80" ry="30"/>
+        <ellipse cx="230" cy="230" rx="30" ry="80" transform="rotate(45 230 230)"/>
+        <ellipse cx="570" cy="230" rx="30" ry="80" transform="rotate(-45 570 230)"/>
+        <ellipse cx="230" cy="570" rx="30" ry="80" transform="rotate(-45 230 570)"/>
+        <ellipse cx="570" cy="570" rx="30" ry="80" transform="rotate(45 570 570)"/>
+        <polygon points="400,100 445,350 700,350 500,500 580,750 400,600 220,750 300,500 100,350 355,350"/>
+        <polygon points="400,180 430,300 550,280 460,360 500,480 400,410 300,480 340,360 250,280 370,300"/>
+      </g>
+    </svg>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-center">
+    <div class="hero-badge">
+      <span class="hero-badge-star">★ 4.3</span>
+      <span class="hero-badge-text">Tabelog 74件のレビュー</span>
+    </div>
+    <div class="hero-circle">
+      <div class="hero-emoji">🍛</div>
+    </div>
+    <h1 class="hero-name">ルンビニフードカフェ</h1>
+    <span class="hero-name-en">LUMBINI FOOD CAFE</span>
+    <p class="hero-catch">本場ネパールのスパイスが香る、魂のスープカレー</p>
+    <p class="hero-location">📍 北海道苫小牧市若草町 1-3-10 メゾン若草</p>
+    <div class="hero-divider"></div>
+    <div class="hero-btns">
+      <a href="tel:0144387776" class="hero-btn hero-btn-fill">📞 お電話でのご注文</a>
+      <a href="#menu" class="hero-btn">メニューを見る</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>SCROLL</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</div>
+
+<div class="info-strip">
+  <div class="inner">
+    <div class="info-item"><div class="ilbl">TEL</div><div class="ival">0144-38-7776</div></div>
+    <div class="info-item"><div class="ilbl">OPEN</div><div class="ival">11:00〜（木曜同時刻開店）</div></div>
+    <div class="info-item"><div class="ilbl">PRICE</div><div class="ival">¥1,000〜¥2,000</div></div>
+    <div class="info-item"><div class="ilbl">GENRE</div><div class="ival">スープカレー／アジア多国籍</div></div>
+  </div>
+</div>
+
+<section id="about">
+<div class="container">
+  <div class="sec-head reveal">
+    <span class="sec-eye">ABOUT</span>
+    <span class="sec-title">お店について</span>
+    <div class="sec-div"></div>
+  </div>
+  <div class="grid2 reveal">
+    <div>
+      <p class="about-lead">本場ネパールのスパイスを活かした<br>香り豊かなスープカレーが楽しめる<br>苫小牧の人気店です。</p>
+      <p class="about-body">大きめにカットされた野菜やホロホロのチキンなど、食べ応えのある具材が特徴。辛さ調整も可能で、スパイス初心者から本格派まで幅広く楽しめます。店内は落ち着いた雰囲気で、家族連れやお一人様でも利用しやすい空間です。</p>
+      <div class="feat-row">
+        <div class="feat-item">
+          <span class="feat-icon">🌶</span>
+          <div><h3>本格ネパールスパイス</h3><p>本場ネパールのシェフが作るスパイス料理。スープはスパイス感がしっかりありつつ、まろやかで食べやすい味わいです。</p></div>
+        </div>
+        <div class="feat-item">
+          <span class="feat-icon">🥕</span>
+          <div><h3>大きくてゴロゴロの具材</h3><p>チキン・野菜・シーフードなど具材が大きく、満足感の高い一皿。ホロホロのチキンと食べ応えある野菜が自慢です。</p></div>
+        </div>
+        <div class="feat-item">
+          <span class="feat-icon">🔥</span>
+          <div><h3>辛さ自由自在</h3><p>甘口から激辛まで辛さ調整が可能。スパイス初心者も安心して楽しめます。</p></div>
+        </div>
+        <div class="feat-item">
+          <span class="feat-icon">🌏</span>
+          <div><h3>アジア多国籍メニュー</h3><p>カレー以外にもネパール料理・アジアン料理が豊富で、幅広い層に支持されています。</p></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <table class="info-tbl">
+        <tr><td>店名</td><td>ルンビニフードカフェ 苫小牧店</td></tr>
+        <tr><td>住所</td><td>北海道苫小牧市若草町1丁目3-10<br>メゾン若草</td></tr>
+        <tr><td>電話</td><td><a href="tel:0144387776" style="color:var(--saffron);font-weight:700">0144-38-7776</a></td></tr>
+        <tr><td>営業</td><td>11:00〜（木曜11:00開店）</td></tr>
+        <tr><td>ジャンル</td><td>スープカレー／アジア多国籍料理</td></tr>
+        <tr><td>価格帯</td><td>¥1,000〜¥2,000</td></tr>
+        <tr><td>評価</td><td>★ 4.3（74件のレビュー）</td></tr>
+      </table>
+      <div class="hours-wrap">
+        <div class="hours-title">OPEN HOURS</div>
+        <div class="hours-row"><span class="hours-day">月・火・水</span><span>11:00〜</span></div>
+        <div class="hours-row"><span class="hours-day">木曜</span><span>11:00〜</span></div>
+        <div class="hours-row"><span class="hours-day">金・土・日</span><span>11:00〜</span></div>
+        <p class="hours-note">※最新の定休日・時間はお電話にてご確認ください</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="menu" class="bg-ivory">
+<div class="container">
+  <div class="sec-head reveal">
+    <span class="sec-eye">MENU</span>
+    <span class="sec-title">スープカレー・メニュー</span>
+    <div class="sec-div"></div>
+    <p style="font-size:.8rem;color:var(--muted);margin-top:.4rem;letter-spacing:.04em">辛さはお気軽にご相談ください。ライス・ナン選択可。</p>
+  </div>
+  <div class="menu-grid reveal">
+    <div class="menu-card" style="border-color:var(--saffron)">
+      <div class="badge-popular">人気 No.1</div>
+      <div class="menu-card-top">
+        <span class="menu-rank">STANDARD</span>
+        <div class="menu-name-ja">チキンスープカレー</div>
+        <div class="menu-price">¥1,200〜</div>
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-tags">
+          <span class="menu-tag">ホロホロチキン</span>
+          <span class="menu-tag">野菜たっぷり</span>
+          <span class="menu-tag">定番</span>
+        </div>
+        <p>看板メニュー。骨付きチキンが柔らかくホロホロに煮込まれ、スパイスの香りと旨味が凝縮されたスープが絶品。</p>
+        <div class="heat-row"><span class="heat-label">辛さ</span><span class="heat-pip">🌶🌶🌶🌶🌶（調整可）</span></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-top">
+        <span class="menu-rank">VEGETABLE</span>
+        <div class="menu-name-ja">野菜スープカレー</div>
+        <div class="menu-price">¥1,100〜</div>
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-tags">
+          <span class="menu-tag">ゴロゴロ野菜</span>
+          <span class="menu-tag">ヘルシー</span>
+          <span class="menu-tag">ベジタブル</span>
+        </div>
+        <p>大きくカットされた彩り豊かな野菜がゴロゴロ。素材の甘みとスパイスの深みが見事に調和した一品。</p>
+        <div class="heat-row"><span class="heat-label">辛さ</span><span class="heat-pip">🌶🌶🌶（調整可）</span></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-top">
+        <span class="menu-rank">SEAFOOD</span>
+        <div class="menu-name-ja">シーフードスープカレー</div>
+        <div class="menu-price">¥1,400〜</div>
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-tags">
+          <span class="menu-tag">海鮮たっぷり</span>
+          <span class="menu-tag">旨みたっぷり</span>
+        </div>
+        <p>えび・いかなど新鮮な海鮮の旨味がスープに溶け込んだ、ネパールスパイスと海の幸のコラボ。</p>
+        <div class="heat-row"><span class="heat-label">辛さ</span><span class="heat-pip">🌶🌶🌶🌶（調整可）</span></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-top">
+        <span class="menu-rank">ASIAN</span>
+        <div class="menu-name-ja">ネパール・アジアン料理</div>
+        <div class="menu-price">¥900〜</div>
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-tags">
+          <span class="menu-tag">ナン</span>
+          <span class="menu-tag">ダルバート</span>
+          <span class="menu-tag">多国籍</span>
+        </div>
+        <p>カレー以外にも、本場ネパールの定食スタイル「ダルバート」やアジア各国の料理も楽しめます。</p>
+        <div class="heat-row"><span class="heat-label">辛さ</span><span class="heat-pip">🌶〜🌶🌶🌶🌶🌶（要相談）</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="spices" class="spice-section">
+<div class="container">
+  <div class="sec-head reveal">
+    <span class="sec-eye">SPICES & INGREDIENTS</span>
+    <span class="sec-title">スパイス＆素材</span>
+    <div class="sec-div"></div>
+    <p style="font-size:.78rem;color:rgba(255,255,255,.35);letter-spacing:.06em;margin-top:.4rem">ネパールから直輸入のスパイスを使用しています</p>
+  </div>
+  <div class="spice-grid reveal">
+    <div class="spice-card"><div class="spice-emoji">🌿</div><div class="spice-name">クミン</div><div class="spice-en">CUMIN</div><div class="spice-note">香りの基本</div></div>
+    <div class="spice-card"><div class="spice-emoji">🟡</div><div class="spice-name">ターメリック</div><div class="spice-en">TURMERIC</div><div class="spice-note">黄金色の源</div></div>
+    <div class="spice-card"><div class="spice-emoji">🌶</div><div class="spice-name">チリ</div><div class="spice-en">RED CHILI</div><div class="spice-note">辛さの王様</div></div>
+    <div class="spice-card"><div class="spice-emoji">🟠</div><div class="spice-name">コリアンダー</div><div class="spice-en">CORIANDER</div><div class="spice-note">爽やかな香り</div></div>
+    <div class="spice-card"><div class="spice-emoji">🖤</div><div class="spice-name">カルダモン</div><div class="spice-en">CARDAMOM</div><div class="spice-note">上品な甘み</div></div>
+    <div class="spice-card"><div class="spice-emoji">🟤</div><div class="spice-name">シナモン</div><div class="spice-en">CINNAMON</div><div class="spice-note">まろやかさ</div></div>
+    <div class="spice-card"><div class="spice-emoji">⚫</div><div class="spice-name">クローブ</div><div class="spice-en">CLOVE</div><div class="spice-note">深みのある香</div></div>
+    <div class="spice-card"><div class="spice-emoji">🌱</div><div class="spice-name">フェヌグリーク</div><div class="spice-en">FENUGREEK</div><div class="spice-note">独特の風味</div></div>
+  </div>
+</div>
+</section>
+
+<section id="chef" class="bg-ivory">
+<div class="container">
+  <div class="sec-head reveal">
+    <span class="sec-eye">CHEF</span>
+    <span class="sec-title">シェフ紹介</span>
+    <div class="sec-div"></div>
+  </div>
+  <div class="chef-feature reveal">
+    <div class="chef-avatar">👨‍🍳</div>
+    <div>
+      <div class="chef-role">OWNER / CHEF</div>
+      <div class="chef-name">ネパール人シェフ</div>
+      <div class="chef-origin">🇳🇵 ネパール出身</div>
+      <div class="chef-divider"></div>
+      <p class="chef-bio">カトマンズで生まれ育ち、幼少よりスパイスに親しんできた本場仕込みのシェフ。ネパールの家庭料理から伝統的なスパイスブレンドの技術を受け継ぎ、北海道の食材とネパールのスパイスを融合させた独自のスープカレーを生み出しました。「スパイスは料理の魂」というモットーのもと、毎日丁寧にスパイスを調合しています。道産の野菜や北海道の食材を活かした、ここでしか味わえない一杯をお楽しみください。</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="reviews">
+<div class="container">
+  <div class="sec-head reveal">
+    <span class="sec-eye">REVIEWS</span>
+    <span class="sec-title">お客様の声</span>
+    <div class="sec-div"></div>
+    <p style="font-size:.8rem;color:var(--muted)">★ 4.3 / 5.0 — 74件のレビュー（食べログ）</p>
+  </div>
+  <div class="review-grid reveal">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">スパイスの香りが良く、クセが少なく食べやすい。チキンがホロホロで柔らかく、スープの深みが素晴らしいです。</p>
+      <p class="review-author">— 苫小牧市在住 S.T. 様</p>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">野菜が大きくて満足感がある！価格が手頃でコスパが良く、店員さんも丁寧で雰囲気がとても良かったです。</p>
+      <p class="review-author">— 札幌から来訪 M.K. 様</p>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★☆</div>
+      <p class="review-text">本格的なスパイスカレーが苫小牧で食べられるとは！辛さ調整もできて、子どもも一緒に楽しめました。</p>
+      <p class="review-author">— ファミリー利用 Y.H. 様</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="news" class="bg-ivory">
+<div class="container">
+  <div class="sec-head reveal">
+    <span class="sec-eye">NEWS</span>
+    <span class="sec-title">お知らせ</span>
+    <div class="sec-div"></div>
+  </div>
+  <div class="bl-list">
+    <div class="bl-item reveal">
+      <div class="bl-date-wrap">
+        <div class="bl-year">2026</div>
+        <div class="bl-md">06/01</div>
+        <span class="bl-tag">季節限定</span>
+      </div>
+      <div>
+        <div class="bl-title">夏の特製スープカレー 始まりました🌻</div>
+        <p class="bl-body">夏野菜をたっぷり使った季節限定のスープカレーをご用意しました。北海道産のとうもろこし・じゃがいも・かぼちゃをふんだんに使用。8月末までの期間限定です。</p>
+      </div>
+    </div>
+    <div class="bl-item reveal">
+      <div class="bl-date-wrap">
+        <div class="bl-year">2026</div>
+        <div class="bl-md">05/15</div>
+        <span class="bl-tag">お知らせ</span>
+      </div>
+      <div>
+        <div class="bl-title">営業時間のご案内</div>
+        <p class="bl-body">平日・土日ともに11:00よりオープンしております。混雑時はお待ちいただく場合がございます。最新情報はお電話にてご確認ください。</p>
+      </div>
+    </div>
+    <div class="bl-item reveal">
+      <div class="bl-date-wrap">
+        <div class="bl-year">2026</div>
+        <div class="bl-md">04/10</div>
+        <span class="bl-tag">新メニュー</span>
+      </div>
+      <div>
+        <div class="bl-title">キーマカレー 新登場🍛</div>
+        <p class="bl-body">ひき肉と豆をたっぷり使ったキーマカレーが新たにメニューに加わりました。スパイスの香りが豊かで、濃厚な味わいが楽しめます。ナンとの相性も抜群です。</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="contact">
+<div class="container">
+  <div class="sec-head reveal">
+    <span class="sec-eye">ACCESS & CONTACT</span>
+    <span class="sec-title">アクセス・お問い合わせ</span>
+    <div class="sec-div"></div>
+    <p style="font-size:.8rem;color:var(--muted);margin-top:.4rem;letter-spacing:.04em">テイクアウト・お持ち帰りのご注文もお電話にて承ります</p>
+  </div>
+  <div style="max-width:640px;margin:0 auto">
+    <div class="cmt-grid reveal">
+      <div class="cmt">
+        <div class="cmt-icon">📞</div>
+        <div class="cmt-lbl">TEL</div>
+        <div class="cmt-val"><a href="tel:0144387776" style="color:var(--curry);text-decoration:none">0144-38-7776</a></div>
+      </div>
+      <div class="cmt">
+        <div class="cmt-icon">🕐</div>
+        <div class="cmt-lbl">営業時間</div>
+        <div class="cmt-val" style="font-size:.85rem">11:00〜（要確認）</div>
+      </div>
+      <div class="cmt">
+        <div class="cmt-icon">📍</div>
+        <div class="cmt-lbl">住所</div>
+        <div class="cmt-val" style="font-size:.78rem">苫小牧市若草町1-3-10<br>メゾン若草</div>
+      </div>
+      <div class="cmt">
+        <div class="cmt-icon">🚗</div>
+        <div class="cmt-lbl">駐車場</div>
+        <div class="cmt-val" style="font-size:.82rem">近隣駐車場をご利用ください</div>
+      </div>
+    </div>
+    <div class="reveal" style="background:var(--card);border:1px solid var(--border);padding:2rem;margin-top:1.5rem">
+      <p style="font-size:.85rem;color:var(--muted);line-height:2;margin-bottom:1.5rem;text-align:center">ご不明な点はお気軽にお電話ください。<br>スタッフが丁寧にご案内いたします。</p>
+      <form onsubmit="alert('お問い合わせありがとうございます。確認後ご連絡いたします。');return false;">
+        <input type="text" placeholder="お名前 *" required>
+        <input type="tel" placeholder="電話番号 *" required>
+        <input type="email" placeholder="メールアドレス">
+        <select>
+          <option value="">お問い合わせ内容</option>
+          <option>メニューについて</option>
+          <option>テイクアウトの注文</option>
+          <option>アレルギー・食材について</option>
+          <option>その他</option>
+        </select>
+        <textarea placeholder="ご質問・ご要望など（アレルギーをお持ちの方はこちらにご記入ください）"></textarea>
+        <button type="submit" class="form-btn">送信する</button>
+      </form>
+    </div>
+  </div>
+</div>
+</section>
+
+<footer>
+  <div style="font-size:2rem;margin-bottom:1rem">🍛</div>
+  <div class="ft-logo">ルンビニフードカフェ 苫小牧店</div>
+  <span class="ft-en">LUMBINI FOOD CAFE</span>
+  <div class="ft-rating"><span class="ft-stars">★★★★☆</span> 4.3 / 5.0（食べログ 74件）</div>
+  <p>北海道苫小牧市若草町1丁目3-10 メゾン若草</p>
+  <p>TEL: 0144-38-7776　／　スープカレー・アジア多国籍料理</p>
+  <p>営業時間: 11:00〜（最新情報はお電話にてご確認ください）</p>
+  <div class="ft-copy">&copy; 2026 ルンビニフードカフェ 苫小牧店 All Rights Reserved.</div>
+</footer>
+
+<script>
+// Scroll reveal
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+// Hamburger menu
+const hamburger=document.getElementById('hamburger');
+const mobileNav=document.getElementById('mobileNav');
+const navOverlay=document.getElementById('navOverlay');
+function openNav(){hamburger.classList.add('open');mobileNav.classList.add('open');document.body.style.overflow='hidden';}
+function closeNav(){hamburger.classList.remove('open');mobileNav.classList.remove('open');document.body.style.overflow='';}
+hamburger.addEventListener('click',()=>mobileNav.classList.contains('open')?closeNav():openNav());
+navOverlay.addEventListener('click',closeNav);
+document.querySelectorAll('.nav-close-link').forEach(a=>a.addEventListener('click',closeNav));
+</script>
+
+<script>
+(function(){
+  var t=document.getElementById("ysNavToggle");
+  var m=document.getElementById("ysNavMobile");
+  if(!t||!m) return;
+  t.addEventListener("click",function(){
+    t.classList.toggle("open");
+    m.classList.toggle("open");
+  });
+  window.ysCloseMenu=function(){
+    t.classList.remove("open");
+    m.classList.remove("open");
+  };
+})();
+</script>
+</body>
+</html>
